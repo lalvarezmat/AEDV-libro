@@ -23,7 +23,7 @@
 <meta name="author" content="Luis Alvarez" />
 
 
-<meta name="date" content="2026-11-12" />
+<meta name="date" content="2026-12-18" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -559,7 +559,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <script src="fuse/fuse.min.js"></script>
 <div id="cuadros-de-mando-dashboards" class="section level1 hasAnchor" number="7">
 <h1><span class="header-section-number">7</span> Cuadros de mando (dashboards)<a href="cuadros-de-mando-dashboards.html#cuadros-de-mando-dashboards" class="anchor-section" aria-label="Anchor link to header"></a></h1>
-<p>Fecha de compilación: 2026-11-12</p>
+<p>Fecha de compilación: 2026-12-18</p>
 <div id="instalación-y-carga-de-librerías-5" class="section level2 unnumbered hasAnchor">
 <h2>Instalación y carga de librerías<a href="cuadros-de-mando-dashboards.html#instalación-y-carga-de-librerías-5" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <div class="sourceCode" id="cb708"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb708-1"><a href="cuadros-de-mando-dashboards.html#cb708-1" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span><span class="fu">require</span>(shiny)) <span class="fu">install.packages</span>(<span class="st">&#39;shiny&#39;</span>)</span>
@@ -587,7 +587,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <p>El paquete <code>shiny</code> fue lanzado en 2012 por RStudio con el objetivo de permitir a los usuarios de <code>R</code> desarrollar aplicaciones web interactivas sin necesidad de conocimientos de JavaScript, HTML o CSS. Su principal ventaja es un <strong>modelo de programación reactivo</strong>: la aplicación se actualiza automáticamente en respuesta a las acciones del usuario. Como referencia rápida puede consultarse la <a href="https://rstudio.github.io/cheatsheets/translations/spanish/shiny_es.pdf">ficha resumen de Shiny</a>.</p>
 <div class="nota">
 <p><strong class="bloque-titulo">Despliegue de aplicaciones Shiny en un servidor web</strong></p>
-<p>A diferencia de un fichero HTML estático, una aplicación Shiny requiere que <code>R</code> esté ejecutándose en el servidor en tiempo real. Por ello, para publicar un cuadro de mando Shiny en Internet es necesario configurar el servidor con <strong>Shiny Server</strong> (gratuito y de código abierto) o usar el servicio en la nube <a href="https://www.shinyapps.io/">shinyapps.io</a>. Esta dependencia es la principal limitación frente a un fichero HTML con gráficos interactivos generados con <code>plotly</code> o <code>highcharter</code>: aunque sus gráficos sean interactivos, el fichero es <strong>estático</strong> (no necesita <code>R</code> para funcionar) y puede alojarse en cualquier servidor web.</p>
+<p>A diferencia de un fichero HTML estático, una aplicación Shiny requiere que <code>R</code> esté ejecutándose en el servidor en tiempo real. Por ello, para publicar un cuadro de mando Shiny en Internet es necesario configurar el servidor con <strong>Shiny Server</strong> (gratuito y de código abierto) o usar el servicio en la nube <a href="https://www.shinyapps.io/">shinyapps.io</a>; la alternativa, con sus propias limitaciones, es ejecutar <code>R</code> en el navegador con <code>shinylive</code> (ver <a href="cuadros-de-mando-dashboards.html#publicar-un-cuadro-de-mando">Publicar un cuadro de mando</a>). Esta dependencia es la principal limitación frente a un fichero HTML con gráficos interactivos generados con <code>plotly</code> o <code>highcharter</code>: aunque sus gráficos sean interactivos, el fichero es <strong>estático</strong> (no necesita <code>R</code> para funcionar) y puede alojarse en cualquier servidor web.</p>
 </div>
 <div class="nota">
 <p><strong class="bloque-titulo">Quarto Dashboards</strong></p>
@@ -1208,6 +1208,14 @@ Figure 7.1: Esquema del modelo reactivo de Shiny
 <p>La forma de publicar depende de si el cuadro de mando es dinámico o estático.</p>
 <p>Un cuadro de mando <strong>dinámico</strong> —el que lleva <code>runtime: shiny</code>— necesita R ejecutándose en el servidor. Lo más sencillo es usar el servidor de <a href="https://www.shinyapps.io/">shinyapps.io</a>: hay que darse de alta en el citado sitio web y seguir las <a href="https://docs.posit.co/shinyapps.io/">instrucciones de su documentación</a>. La versión gratuita permite 5 aplicaciones y 25 horas mensuales de ejecución. Otra opción más compleja, pero también gratuita, es alojar en un servidor LINUX propio el software completo de <a href="https://posit.co/products/open-source/shinyserver/">Shiny Server</a>.</p>
 <p>Un cuadro de mando <strong>estático</strong> —el mismo fichero sin la línea <code>runtime: shiny</code>— se compila con <em>Knit</em> y produce un HTML que se sube a cualquier servidor web, o a un servicio de páginas estáticas como GitHub Pages. No necesita nada más.</p>
+<p>Hay una tercera vía para un cuadro de mando <strong>dinámico</strong>: que <code>R</code> se ejecute en el navegador de quien lo consulta, sin servidor de <code>R</code>. El paquete <a href="https://posit-dev.github.io/r-shinylive/"><code>shinylive</code></a> convierte una aplicación Shiny en un sitio web estático que lleva dentro una versión de <code>R</code> para el navegador (<a href="https://docs.r-wasm.org/webr/latest/">webR</a>), y ese sitio se aloja gratis y sin límite de horas en GitHub Pages. Así están publicados, por ejemplo, los <a href="https://lalvarezmat.github.io/AEDV-cuadros-de-mando/">cuadros de mando del gasto público de Eurostat y de los ocupados de la EPA</a>. Los pasos son tres: dejar la aplicación en una carpeta con su fichero <code>app.R</code> y sus datos, generar el sitio con <code>shinylive::export("carpeta_app", "sitio")</code> y subir la carpeta <code>sitio</code> a un repositorio de GitHub con GitHub Pages activado.</p>
+<div class="nota">
+<p><strong class="bloque-titulo">Limitaciones de publicar en GitHub con <code>shinylive</code></strong></p>
+<ul>
+<li><strong>El tiempo de carga.</strong> Al abrirlo, el navegador tiene que descargar <code>R</code> y todos los paquetes que usa la aplicación antes de mostrar nada. En el cuadro de mando del gasto público son unos 150 paquetes, y la carga tarda casi tres minutos (depende de la conexión).</li>
+<li><strong>Hay que modificar el fichero.</strong> El <code>.Rmd</code> de un <code>flexdashboard</code> con <code>runtime: shiny</code> no se puede publicar tal cual: <code>shinylive</code> solo admite aplicaciones Shiny (<code>app.R</code>, con su <code>ui</code> y su <code>server</code>), así que hay que reescribirlo. Además, los datos tienen que ir dentro de la aplicación (desde el navegador no se pueden leer ficheros de servidores que no lo permiten expresamente, como <code>ctim.es</code>), y algunos paquetes no existen en la versión de <code>R</code> para el navegador y hay que prescindir de ellos o sustituirlos.</li>
+</ul>
+</div>
 <div class="discusion">
 <p><strong class="bloque-titulo">¿De verdad necesita ser reactivo?</strong></p>
 <p>Antes de asumir el coste de desplegar una aplicación, conviene preguntarse qué aporta la reactividad frente a un cuadro de mando estático con gráficos interactivos y pestañas. Un <code>flexdashboard</code> sin <code>runtime: shiny</code> conserva casi todo lo que se ha visto en este capítulo —la rejilla de filas y columnas, los paneles, las pestañas, los <code>valueBox</code>, y los gráficos de <code>plotly</code>, <code>highcharter</code> o <code>leaflet</code> con su zoom, su desplegable y su leyenda seleccionable—; lo único que pierde son los controles que filtran los datos.</p>
